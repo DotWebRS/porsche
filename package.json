@@ -1,0 +1,22 @@
+{
+    "name": "porsche",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "start": "node app.js",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://jec7@bitbucket.org/jec7/porsche.git"
+    },
+    "author": "",
+    "license": "ISC",
+    "homepage": "https://bitbucket.org/jec7/porsche#readme",
+    "dependencies": {
+        "express": "^4.17.1",
+        "three": "^0.123.0",
+        "tween": "^0.9.0"
+    }
+}

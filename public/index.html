@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<head>
+    <title>GeniusXR Web XR</title>
+    <link rel="icon" href="./img/icons/Porsche-logo-01.png" type="image/icon type">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <style>
+        body {
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    font-family: 'Barlow', sans-serif;
+}
+
+.no-space {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#canvas {
+    position: fixed;
+    height: 100%;
+    width: 100%;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+#view360 {
+    visibility: hidden;
+    position: fixed;
+    top: 50px;
+    left: 50px;
+    z-index: 2;
+    cursor: pointer;
+}
+
+#fullScreen {
+    visibility: hidden;
+    position: fixed;
+    bottom: 50px;
+    right: 50px;
+    z-index: 2;
+    cursor: pointer;
+}
+
+#mode {
+    position: fixed;
+    bottom: 50px;
+    left: 50px;
+    z-index: 2;
+    cursor: pointer;
+}
+
+#music {
+    visibility: hidden;
+    position: fixed;
+    top: 50px;
+    right: 50px;
+    z-index: 2;
+    cursor: pointer;
+}
+
+#exterior {
+    position: fixed;
+    top: 350px;
+    left: 50px;
+    z-index: 2;
+    cursor: pointer;
+}
+
+#interior {
+    position: fixed;
+    top: 440px;
+    left: 50px;
+    z-index: 2;
+    cursor: pointer;
+}
+
+#excolor {
+    z-index: 2;
+    cursor: pointer;
+    position: fixed;
+    left: 35%;
+    bottom: 160px;
+}
+
+#wecolor {
+    z-index: 2;
+    cursor: pointer;
+    position: fixed;
+    left: 48%;
+    bottom: 160px;
+}
+
+#extext {
+    z-index: 2;
+    cursor: pointer;
+    position: fixed;
+    left: 47%;
+    bottom: 60px;
+}
+
+#wetext {
+    visibility: hidden;
+    z-index: 2;
+    cursor: pointer;
+    position: fixed;
+    left: 60%;
+    bottom: 60px;
+}
+
+.colors {
+    cursor: pointer;
+}
+
+.center-text {
+    text-align: center;
+}
+
+.center {
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+}
+
+.pointer {
+    cursor: pointer;
+}
+
+.side {
+    padding-top: 40%;
+}
+
+.sideText {
+    margin-top: 12%;
+}
+
+.border {
+    border: 4px solid black;
+}
+
+.part2 {
+    height: 62vh;
+}
+
+.black {
+    color: black;
+}
+
+.silver {
+    color: white;
+}
+
+#wecolor {
+    display: none;
+}
+#start-popup{
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    z-index: 5000;
+    background-color: black;
+}
+#start-popup h1{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 15vw;
+    border: 2px solid white;
+    background-color: white;
+    border-radius: 50px;
+    text-align: center;
+    cursor: pointer;
+}
+#loading-screen {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+    opacity: 1;
+    transition: 1s opacity;
+}
+
+#loading-screen.fade-out {
+    opacity: 0;
+}
+
+#loader {
+    display: block;
+    position: relative;
+    left: 50%;
+    top: 50%;
+    width: 150px;
+    height: 150px;
+    margin: -75px 0 0 -75px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top-color: #e9fb46;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+}
+
+#loader:before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top-color: #e9fb46;
+    -webkit-animation: spin 3s linear infinite;
+    animation: spin 3s linear infinite;
+}
+
+#loader:after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top-color: #e9fb46;
+    -webkit-animation: spin 1.5s linear infinite;
+    animation: spin 1.5s linear infinite;
+}
+@-webkit-keyframes spin {
+    0% {
+        -webkit-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+    100% {
+        -webkit-transform: rotate(360deg);
+        -ms-transform: rotate(360deg);
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes spin {
+    0% {
+        -webkit-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+    100% {
+        -webkit-transform: rotate(360deg);
+        -ms-transform: rotate(360deg);
+        transform: rotate(360deg);
+    }
+}
+@media only screen and (max-width: 1024px) {
+    #excolor{
+        width: 38vw;
+        position: absolute;
+        left: 50%;
+        transform: translate(-50%, 0);
+    }
+}
+</style>
+</head>
+
+<body>
+    <div id="start-popup">
+        <h1 id="start">START</h1>
+    </div>
+    <!--
+    
+
+    <img id="car" class="buttons" src="img/icons/car.png" alt="car" width="60" height="60" />
+
+    <input id="colorInputCar" type="color" value="#a6e99a">
+    <input id="colorInputWheel" type="color" value="#000000">
+    <select id="section" name="brakeSelection">
+        <option value="./objects/Brakes_03_DM.jpg">Brake 1</option>
+        <option value="./objects/Brakes_01_DM.jpg">Brake 2</option>
+    </select>
+
+    
+
+    <section id="loading-screen">
+
+        <div id="loader"></div>
+
+    </section>
+
+    <img id="wheel" class="buttons" src="img/icons/wheel.png" alt="wheel" width="60" height="60" />
+    <img id="type" class="buttons" src="img/icons/type.png" alt="type" width="60" height="60" />
+    <img id="camera" class="buttons" src="img/icons/camera.png" alt="camera" width="60" height="60" />
+    -->
+
+    <audio id="myAudio">
+        <source src="music/Perfect.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="canvas"> </div>
+
+    <img id="view360" class="buttons" src="img/icons/360.png" alt="360" width="70" height="70" />
+    <h3 id="mode">Change to night view</h3>
+    <img id="music" class="buttons" src="img/icons/volumeStop.png" alt="music" width="70" height="70" />
+    <img id="fullScreen" class="buttons" src="img/icons/Exitfullscreen.png" alt="360" width="70" height="70" />
+
+
+    <h1 class="pointer silver" id="exterior">Exterior</h1>
+    <h1 class="pointer" id="interior">Interior</h1>
+
+    <div class="" id="excolor">
+        <img id="Icon1" class="" src="img/icons/Icon1.png" alt="black" width="70" height="70" />
+        <img id="Icon2" class="" src="img/icons/Icon2.png" alt="black" width="70" height="70" />
+        <img id="Icon3" class="" src="img/icons/Icon3.png" alt="black" width="70" height="70" />
+        <img id="Icon4" class="" src="img/icons/Icon4.png" alt="black" width="70" height="70" />
+        <img id="Icon5" class="" src="img/icons/Icon5.png" alt="black" width="70" height="70" />
+        <img id="Icon6" class="" src="img/icons/Icon6.png" alt="black" width="70" height="70" />
+        <img id="Icon7" class="" src="img/icons/Icon7.png" alt="black" width="70" height="70" />
+        <img id="Icon8" class="" src="img/icons/Icon8.png" alt="black" width="70" height="70" />
+        <img id="Icon9" class="" src="img/icons/Icon9.png" alt="black" width="70" height="70" />
+        <img id="Icon10" class="" src="img/icons/Icon10.png" alt="black" width="70" height="70" />
+    </div>
+
+    <div class="" id="wecolor">
+        <img id="Interior_Icon1" class="" src="img/icons/Interior_Icon1.png" alt="black" width="70" height="70" />
+        <img id="Interior_Icon2" class="" src="img/icons/Interior_Icon2.png" alt="black" width="70" height="70" />
+        <img id="Interior_Icon3" class="" src="img/icons/Interior_Icon3.png" alt="black" width="70" height="70" />
+    </div>
+
+    <h3 class="pointer silver" id="extext">Exterior Color</h3>
+    <h3 class="pointer" id="wetext">Weel Color</h3>
+
+    <script src="https://code.createjs.com/1.0.0/tweenjs.min.js"></script>
+    <script type="module" src="client.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+
+</body>
+
+</html>
